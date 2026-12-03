@@ -1,7 +1,7 @@
 ---
 title: "Coding Session Two: R Basics and the Tidyverse"
 subtitle: "Stier Lab Coding Sessions"
-author: "Your Name"
+author: "Hunter Wohlford"
 format:
   html:
     toc: true
@@ -66,7 +66,7 @@ Good object names are short, lowercase, and use underscores between words, like 
 Create an object called `tank_name` that stores the text `"Stier Lab reef tank"`. Text always goes inside quotation marks. Then print it.
 
 ```{r}
-tank_name <- ____
+tank_name <- "Stier Lab reef tank"
 tank_name
 ```
 
@@ -99,10 +99,10 @@ class(tank$datetime)
 What type is the `date` column? Fill in the blank, then run the chunk.
 
 ```{r}
-class(tank$____)
+class(tank$date)
 ```
 
-**Answer:**
+**Answer: The date column falls under the date category**
 
 ## Part 4: Vectors
 
@@ -141,11 +141,11 @@ Math on a vector happens to **every value at once**. This converts all four temp
 Convert the **whole** `temperature` column to Celsius, and save it as `temp_c`. Then find its average.
 
 ```{r}
-temp_c <- (tank$____ - 32) * 5 / 9
+temp_c <- (tank$temperature - 32) * 5 / 9
 mean(temp_c)
 ```
 
-**Answer:** The average temperature in Celsius is
+**Answer:** The average temperature in Celsius is 25.77493
 
 ## Part 5: Comparisons and logicals
 
@@ -174,11 +174,11 @@ mean(temps > 78.5)
 How many readings in `tank` were **above 79 degrees**? What proportion of all readings is that?
 
 ```{r}
-sum(tank$temperature > ____)
-mean(tank$temperature > ____)
+sum(tank$temperature > 79)
+mean(tank$temperature > 79)
 ```
 
-**Answer:**
+**Answer:119 were greater than 79 and the proportion was 0.056**
 
 ## Part 6: Functions and arguments
 
@@ -210,7 +210,7 @@ mean(readings, na.rm = TRUE)
 Round the average **temperature** to one decimal place.
 
 ```{r}
-round(mean(tank$temperature), digits = ____)
+round(mean(tank$temperature), digits = 1)
 ```
 
 **Answer:**
@@ -297,7 +297,7 @@ Hint: dates go in quotation marks, like `"2026-10-21"`, and "equal to" is `==`.
 
 ```{r}
 tank %>%
-  filter(date == ____)
+  filter(date == "2026-10-21")
 ```
 
 **Answer:**
@@ -319,8 +319,8 @@ Which day had the **highest** average oxidation reduction potential (`orp`)? Fil
 ```{r}
 tank %>%
   group_by(date) %>%
-  summarize(mean_orp = mean(____)) %>%
-  arrange(desc(____))
+  summarize(mean_orp = mean(orp)) %>%
+  arrange(desc(mean_orp))
 ```
 
 **Answer:**
